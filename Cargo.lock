@@ -144,7 +144,6 @@ name = "smpte-timecode"
 version = "0.1.1"
 dependencies = [
  "proptest",
- "talw-timecode",
 ]
 
 [[package]]
@@ -157,12 +156,6 @@ dependencies = [
  "quote",
  "unicode-ident",
 ]
-
-[[package]]
-name = "talw-timecode"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3387087a868977da1a3955b6fd81a4897a3a1d43e5d06a03e5eb66ddb5e49952"
 
 [[package]]
 name = "unarray"

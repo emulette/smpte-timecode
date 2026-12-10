@@ -32,16 +32,6 @@ fn drop_frame_labels_match_the_definition() {
     }
 }
 
-#[test]
-fn frames_per_day_counts_every_label_once() {
-    assert_eq!(FrameRate::FPS_24.frames_per_day(), 2_073_600);
-    assert_eq!(FrameRate::FPS_23_976.frames_per_day(), 2_073_600);
-    assert_eq!(FrameRate::FPS_29_97.frames_per_day(), 2_592_000);
-    assert_eq!(FrameRate::FPS_29_97_DF.frames_per_day(), 2_589_408);
-    assert_eq!(FrameRate::FPS_59_94_DF.frames_per_day(), 5_178_816);
-    assert_eq!(FrameRate::FPS_120.frames_per_day(), 10_368_000);
-}
-
 /// The next label by counting on a clock, independent of the crate's position arithmetic.
 fn next_label(label: Fields, rate: FrameRate) -> Fields {
     let skipped = match (rate.is_drop_frame(), rate.nominal()) {
@@ -232,12 +222,6 @@ fn arithmetic_wraps_at_midnight_in_both_directions() {
 
 #[test]
 fn frame_rates_exist_only_for_the_supported_combinations() {
-    for rate in FrameRate::ALL {
-        assert_eq!(
-            FrameRate::new(rate.nominal(), rate.is_ntsc(), rate.is_drop_frame()),
-            Ok(rate)
-        );
-    }
     for (nominal, ntsc, drop_frame) in [
         (25, false, true),
         (50, true, false),

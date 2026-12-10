@@ -24,4 +24,3 @@ unimplemented = "deny"
 
 [dev-dependencies]
 proptest = { version = "1.11", default-features = false, features = ["std"] }
-talw-timecode = "=0.1.0"
